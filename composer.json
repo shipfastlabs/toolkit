@@ -21,13 +21,10 @@
         "laravel/ai": "^0.7|^0.10|^0.11|^1.0"
     },
     "require-dev": {
-        "laravel/pint": "^1.29.1",
-        "mrpunyapal/rector-pest": "^0.2.15",
         "orchestra/testbench": "^10.0|^11.0",
         "pestphp/pest": "^5.0.0",
         "pestphp/pest-plugin-type-coverage": "^5.0.0",
-        "phpstan/phpstan": "^2.1.54",
-        "rector/rector": "^2.4.2",
+        "shipfastlabs/pun": "^0.4.10",
         "symfony/var-dumper": "^8.0.8"
     },
     "replace": {
@@ -74,20 +71,12 @@
         }
     },
     "scripts": {
-        "lint": [
-            "pint --parallel",
-            "rector"
-        ],
+        "lint": "pun check --fix",
         "test:type-coverage": "pest --type-coverage --min=100",
-        "test:lint": [
-            "pint --parallel --test",
-            "rector --dry-run"
-        ],
+        "test:lint": "pun check",
         "test:unit": "pest --coverage --exactly=100",
-        "test:types": "phpstan",
         "test": [
             "@test:lint",
-            "@test:types",
             "@test:type-coverage",
             "@test:unit"
         ],
