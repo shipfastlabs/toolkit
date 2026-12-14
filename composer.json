@@ -24,7 +24,7 @@
         "orchestra/testbench": "^10.0|^11.0",
         "pestphp/pest": "^5.0.0",
         "pestphp/pest-plugin-type-coverage": "^5.0.0",
-        "shipfastlabs/pun": "^0.4.11",
+        "shipfastlabs/pun": "^0.4.12",
         "symfony/var-dumper": "^8.0.8"
     },
     "replace": {

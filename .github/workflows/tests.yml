@@ -36,7 +36,7 @@ jobs:
 
       - name: Setup Pun
         if: runner.os != 'Windows'
-        uses: shipfastlabs/pun@388dcf17cda23cc0fa806c2ef27ecb8b7e4045b9 # v0.4.11
+        uses: shipfastlabs/pun@34c2f7fd2fa26bcf92a56aa9c2cf578f4746d6c0 # v0.4.12
 
       - name: Install dependencies
         if: runner.os != 'Windows'
