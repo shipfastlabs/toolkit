@@ -25,17 +25,17 @@ Each `src/<Tool>/` is split into its own read-only mirror repo and published to 
 The root `composer.json` autoload maps every tool, so one install runs the whole suite:
 
 ```bash
-composer install
-composer test     # pint + rector + phpstan + pest, 100% type & code coverage
+pun install
+composer test     # pun check + pest, 100% type & code coverage
 ```
 
 CI (`tests.yml`) runs the same suite on every push and pull request.
 
 ## Adding a tool
 
-1. Fork and clone the monorepo, then install the shared dev tooling:
+1. Fork and clone the monorepo, then install the shared dev tooling with [Pun](https://punphp.com):
    ```bash
-   composer install
+   pun install
    ```
 2. Copy the template:
    ```bash
@@ -76,13 +76,12 @@ CI (`tests.yml`) runs the same suite on every push and pull request.
 
 ```bash
 composer test                 # everything below, in order
-composer test:lint            # Pint + Rector
-composer test:types           # PHPStan (max)
+composer test:lint            # Pun: format, lint and analyse (PHPStan level max)
 composer test:type-coverage   # 100% type coverage
 composer test:unit            # Pest, 100% code coverage
 ```
 
-Every tool must pass all of these (PHPStan max, 100% type coverage, 100% code coverage) before it can be split.
+Every tool must pass all of these (analysis at PHPStan level max, 100% type coverage, 100% code coverage) before it can be split.
 
 ## Releasing
 

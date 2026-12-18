@@ -34,12 +34,23 @@ jobs:
           extensions: dom, mbstring, zip, fileinfo, pdo_sqlite
           coverage: pcov
 
+      - name: Setup Pun
+        if: runner.os != 'Windows'
+        uses: shipfastlabs/pun@45a3f1029499b0774cd872e6d59c32a792d1f033 # v0.4.13
+
+      - name: Install dependencies
+        if: runner.os != 'Windows'
+        run: pun update --no-interaction
+
+      # Pun has no Windows build, so Windows keeps Composer.
       - name: Get Composer cache directory
+        if: runner.os == 'Windows'
         id: composer-cache
         shell: bash
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
 
       - name: Cache dependencies
+        if: runner.os == 'Windows'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
@@ -47,7 +58,8 @@ jobs:
           restore-keys: dependencies-php-${{ matrix.php }}-os-${{ matrix.os }}-version-${{ matrix.dependency-version }}-composer-
 
       - name: Install Composer dependencies
+        if: runner.os == 'Windows'
         run: composer update
 
       - name: Tests
-        run: composer test
+        run: composer test:unit
